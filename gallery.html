@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반려동물 모니터링 - 기록장</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="gallery-page">
+    <header class="dashboard-header">
+        <h1>📷 기록장</h1>
+        <div class="header-actions">
+            <button type="button" class="btn btn-theme" id="themeToggle" title="테마 전환">🌙</button>
+            <button type="button" class="btn btn-secondary" onclick="location.href='dashboard.html'">대시보드</button>
+            <button type="button" class="btn btn-secondary" onclick="location.href='settings.html'">설정</button>
+            <button type="button" class="btn btn-logout" id="logoutBtn">로그아웃</button>
+        </div>
+    </header>
+
+    <main class="gallery-main">
+        <div class="gallery-controls">
+            <div class="filter-group">
+                <label for="dateFilter">날짜 필터:</label>
+                <select id="dateFilter" class="filter-select">
+                    <option value="all">전체</option>
+                    <option value="today">오늘</option>
+                    <option value="week">이번 주</option>
+                    <option value="month">이번 달</option>
+                </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="addDiaryBtn">📝 일기 작성</button>
+        </div>
+
+        <section class="gallery-section">
+            <h2>사진첩</h2>
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="empty-state">
+                    <span class="empty-icon">🖼️</span>
+                    <p>저장된 사진이 없습니다</p>
+                    <p class="empty-hint">대시보드에서 화면을 캡처해보세요!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="diary-section">
+            <h2>일기장</h2>
+            <div class="diary-list" id="diaryList">
+                <div class="empty-state">
+                    <span class="empty-icon">📝</span>
+                    <p>작성된 일기가 없습니다</p>
+                    <p class="empty-hint">오늘의 반려동물 이야기를 기록해보세요!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 일기 작성 모달 -->
+    <div id="diaryModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>일기 작성</h2>
+                <button type="button" class="modal-close" id="closeDiaryModal">&times;</button>
+            </div>
+            <form id="diaryForm" class="diary-form">
+                <div class="form-group">
+                    <label for="diaryTitle">제목</label>
+                    <input type="text" id="diaryTitle" name="title" placeholder="일기 제목을 입력하세요" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="diaryContent">내용</label>
+                    <textarea id="diaryContent" name="content" placeholder="오늘 있었던 일을 기록하세요..." required rows="8" maxlength="2000"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelDiaryBtn">취소</button>
+                    <button type="submit" class="btn btn-primary">저장</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 이미지 상세보기 모달 -->
+    <div id="imageModal" class="modal" style="display: none;">
+        <div class="modal-content image-modal-content">
+            <button type="button" class="modal-close" id="closeImageModal">&times;</button>
+            <img id="modalImage" src="" alt="사진">
+            <div class="image-modal-info">
+                <p id="imageDate"></p>
+                <button type="button" class="btn btn-danger" id="deleteImageBtn">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/gallery.js"></script>
+</body>
+</html>

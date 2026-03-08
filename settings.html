@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반려동물 모니터링 - 설정</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="settings-page">
+    <header class="dashboard-header">
+        <h1>⚙️ 설정</h1>
+        <div class="header-actions">
+            <button type="button" class="btn btn-theme" id="themeToggle" title="테마 전환">🌙</button>
+            <button type="button" class="btn btn-secondary" onclick="location.href='dashboard.html'">대시보드</button>
+            <button type="button" class="btn btn-secondary" onclick="location.href='gallery.html'">기록장</button>
+            <button type="button" class="btn btn-logout" id="logoutBtn">로그아웃</button>
+        </div>
+    </header>
+
+    <main class="settings-main">
+        <section class="settings-section">
+            <h2>🐾 반려동물 정보</h2>
+            <form id="petInfoForm" class="settings-form">
+                <div class="form-group">
+                    <label for="petName">반려동물 이름</label>
+                    <input type="text" id="petName" name="petName" placeholder="예: 멍멍이" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="petType">종류</label>
+                    <select id="petType" name="petType">
+                        <option value="">선택하세요</option>
+                        <option value="dog">강아지</option>
+                        <option value="cat">고양이</option>
+                        <option value="other">기타</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">저장</button>
+            </form>
+        </section>
+
+        <section class="settings-section">
+            <h2>🔔 알림 설정</h2>
+            <form id="notificationForm" class="settings-form">
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="emailNotification" name="emailNotification">
+                        <span>이메일 알림 받기</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="notificationEmail">알림 받을 이메일</label>
+                    <input type="email" id="notificationEmail" name="notificationEmail" placeholder="example@email.com">
+                </div>
+                <button type="submit" class="btn btn-primary">저장</button>
+            </form>
+        </section>
+
+        <section class="settings-section">
+            <h2>🤖 AI 챗봇 정보</h2>
+            <div class="settings-form">
+                <div class="form-group">
+                    <label>챗봇 상태</label>
+                    <div style="padding: 12px; background: var(--bg-dark); border-radius: 8px; border: 1px solid var(--border);">
+                        <p style="margin: 0; color: var(--success); font-weight: 600;">✅ 활성화됨</p>
+                        <small class="form-hint" style="display: block; margin-top: 8px;">
+                            Google Gemini AI가 서버에 설정되어 있습니다.<br>
+                            별도의 API 키 입력 없이 바로 사용하실 수 있습니다.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>사용 가능한 기능</label>
+                    <ul style="margin: 0; padding-left: 20px; color: var(--text-secondary);">
+                        <li>반려동물 건강 상담</li>
+                        <li>행동 분석 및 조언</li>
+                        <li>사료 및 용품 추천</li>
+                        <li>훈련 팁 제공</li>
+                        <li>시스템 사용법 안내</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2>🎨 테마 설정</h2>
+            <div class="settings-form">
+                <div class="theme-options">
+                    <button type="button" class="theme-option" data-theme="light">
+                        <span class="theme-icon">☀️</span>
+                        <span>라이트 모드</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="dark">
+                        <span class="theme-icon">🌙</span>
+                        <span>다크 모드</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2>🔒 보안</h2>
+            <form id="passwordForm" class="settings-form">
+                <div class="form-group">
+                    <label for="currentPassword">현재 비밀번호</label>
+                    <input type="password" id="currentPassword" name="currentPassword" placeholder="현재 비밀번호" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">새 비밀번호</label>
+                    <input type="password" id="newPassword" name="newPassword" placeholder="새 비밀번호 (최소 6자)" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">새 비밀번호 확인</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="새 비밀번호 확인" required>
+                </div>
+                <div id="passwordError" class="error-message" style="display: none;"></div>
+                <div id="passwordSuccess" class="success-message" style="display: none;"></div>
+                <button type="submit" class="btn btn-primary">비밀번호 변경</button>
+            </form>
+        </section>
+
+        <section class="settings-section danger-zone">
+            <h2>⚠️ 위험 구역</h2>
+            <div class="settings-form">
+                <p class="danger-text">모든 데이터를 삭제하고 초기화합니다. 이 작업은 되돌릴 수 없습니다.</p>
+                <button type="button" class="btn btn-danger" id="resetDataBtn">모든 데이터 초기화</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
